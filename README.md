@@ -1,14 +1,18 @@
 # Septet
 
-Septet is a seven-band stereo graphic EQ for an OP-XY instrument track. It runs once on the track sum and follows the M3 filter switch. Septet 0.1.2 targets OP-XY OS 1.2.1 with Open-XY API 1.17.
+Septet is a seven-band stereo graphic EQ for an OP-XY instrument track. It runs once on the track sum and follows the M3 filter switch. Septet 0.1.2 targets OP-XY OS 1.2.1.
 
 ![Septet M3 showcase showing gain edits, bank switching, the K4 sweep, and the K3 reset](docs/Septet-Showcase.gif)
 
 *Rendered from Septet’s M3 artwork and response code.*
 
+## SDK 1.45 source candidate
+
+This branch pins [Open-XY 0.0.8.2](https://github.com/etcetc000/open-xy/tree/v0.0.8.2) at `a87ae166`. Trine and Septet use the same [instrument filter patch](integration/sdk-1.45/instrument-filters.patch). Apply it once for a combined checkout. Trine uses filter 11 and Septet uses filter 7 in the default layout. Each reserves 768 bytes in the project companion. The host checks cover the menu, display allocation, generated adapters and DSP. A native link, project copy and reopen, step locks, drum routing and on-device timing still need verification on this revision. The earlier archives and collection results refer to their original SDKs.
+
 **SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes Septet as `septet`. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
-## Install
+## Install the earlier SDK 1.17 release
 
 1. In **TE Builder**, choose **File → Import Machine ZIP…** and open **Septet-0.1.2.zip**.
 2. Queue **Septet 0.1.2** in **Available**, then build and stage for your XY.
@@ -38,6 +42,6 @@ The main and second bank share the M3 display. Each dot shows its band’s gain 
 
 ## Compatibility
 
-The repository and ZIP include the Septet integration and shared Morph/Trine SDK patches. Morph and Trine themselves are optional machines. Morph gui2d22 can address the four main filter parameters and displays Septet with its generic filter HUD. Septet supports layouts with Grainfield, including ones where Grainfield already occupies effect slot 8.
+The SDK 1.45 candidate includes the shared filter integration. Morph and Trine are optional. The following compatibility notes refer to the earlier release. Morph gui2d22 can address the four main filter parameters and displays Septet with its generic filter HUD. Septet supports layouts with Grainfield, including ones where Grainfield already occupies effect slot 8.
 
 Septet 0.1.2 adds a stereo track insert for drum filter selection. Its seven-band EQ still runs once on the track sum. See [LICENSE](LICENSE) and [component licenses](LICENSES/) for redistribution terms.
