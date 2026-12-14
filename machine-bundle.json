@@ -3,7 +3,7 @@
   "name": "Septet",
   "id": "septet",
   "mode": "combined",
-  "sdkCommit": "a87ae1662429d27744a6ec8d82a89a70ff5445ff",
+  "sdkCommit": "2c4c7f426c7e9ca7e0c123f6551c1a3f0d4053ae",
   "machine": "septet",
   "claims": [
     "filter:7",
@@ -11,8 +11,8 @@
   ],
   "patches": [
     {
-      "path": "integration/sdk-1.45/instrument-filters.patch",
-      "sha256": "4ecfadd7795e7391eae9b26d4e3d673386f91b8e8b872988acd2d531b46139b7"
+      "path": "integration/sdk-1.46/instrument-filters.patch",
+      "sha256": "02e379927dec8a87250cacc205c16c90a14aa5e2fa11803b2dd648e7d7faee37"
     }
   ]
 }
