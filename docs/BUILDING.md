@@ -51,7 +51,7 @@ From the Septet checkout, with `sdk_dir` set as above, run the host DSP and grap
 python3 tools/check_sdk.py "$sdk_dir" --cxx c++
 # Optional, with the Trine candidate in the adjacent directory
 python3 tools/check_sdk.py "$sdk_dir" --trine ../OP-XY-TRINE --cxx c++
-c++ -std=c++11 -O2 -Iseptet -I"$sdk_dir/sdk/include" tests/host.cpp -o /tmp/septet-host
+c++ -std=c++17 -O2 -Iseptet -I"$sdk_dir/sdk/include" tests/host.cpp -o /tmp/septet-host
 /tmp/septet-host
 python3 tools/package_manager.py
 python3 tools/package_manager.py --check

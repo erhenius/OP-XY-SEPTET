@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
         require(m.dry_parameter is None and m.dry_level == 0x7fffffff and
                 "send_fade::dry(self, 0x7fffffff)" in carrier.read_text(), "Unexpected dry level")
         if args.cxx:
-            flags = [args.cxx, "-m32", "-std=c++11", "-ffreestanding", "-fsyntax-only"]
+            flags = [args.cxx, "-m32", "-std=c++17", "-ffreestanding", "-fsyntax-only"]
             subprocess.run([*flags, *native.own_unit_defines(m),
                             *["-I" + str(p) for p in native.includes(m)], unit, carrier, record],
                            cwd=sdk, check=True)
