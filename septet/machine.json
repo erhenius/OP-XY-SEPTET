@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.17",
+  "sdk": "^2.0",
   "kind": "effect",
   "description": "Seven-band stereo track-sum EQ on M3",
   "dryLevel": 1

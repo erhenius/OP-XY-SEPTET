@@ -4,3 +4,4 @@ __pycache__/
 *.o
 *.su
 os.ldr
+.opxy/

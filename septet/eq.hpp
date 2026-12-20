@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace septet_eq {
 using namespace opxy;

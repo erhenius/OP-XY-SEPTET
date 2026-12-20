@@ -1,5 +1,23 @@
 # Septet
 
+> **SDK 2 development branch** · [Open-XY 072fcc5a](https://github.com/etcetc000/open-xy/commit/072fcc5a66427ec661f6945ed849b21c16851b2c) · [Original source](https://github.com/erhenius/OP-XY-SEPTET/tree/2f7fff7f2b9e3b97d5913ee0f9617635263f46d0)
+>
+> The instrument filter needs the M3 filter adapter shared with Trine. The generic effect entry passes audio through. The separate filter test covers the actual seven-band DSP and response display. Check M3 selection, stereo response and saved settings on the device.
+>
+> Hardware validation is pending. Use the original source for an installation. The existing release files and build instructions target earlier SDKs.
+
+### Check the SDK 2 source
+
+Use the pinned Open-XY checkout in a sibling folder named `open-xy`. From this repository's root, run the following host checks.
+
+```sh
+python3.12 ../open-xy/sdk.py test --no-cpu --machine septet
+c++ -std=c++17 -DOPXY_SDK_V2 -Iseptet -I../open-xy/sdk/include -O2 tests/host.cpp -o /tmp/septet-host
+/tmp/septet-host
+```
+
+---
+
 Septet is a seven-band stereo graphic EQ for an OP-XY instrument track. It runs once on the track sum and follows the M3 filter switch. Septet 0.1.2 targets OP-XY OS 1.2.1.
 
 ![Septet M3 showcase showing gain edits, bank switching, the K4 sweep, and the K3 reset](docs/Septet-Showcase.gif)

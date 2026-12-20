@@ -1,0 +1,45 @@
+name: SDK 2 machine checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  OPEN_XY_REF: 072fcc5a66427ec661f6945ed849b21c16851b2c
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2f7fff7f2b9e3b97d5913ee0f9617635263f46d0
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: etcetc000/open-xy
+          ref: ${{ env.OPEN_XY_REF }}
+          path: open-xy
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install host and preview dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          python3.12 -m pip install numpy==2.3.5
+      - name: Check saved control order against the original definition
+        run: python3.12 open-xy/sdk.py migrate --dry-run --machine source/septet --against baseline/septet/definition.json
+      - name: Test the SDK 2 source
+        run: python3.12 open-xy/sdk.py test --machine source/septet --no-cpu --host-cxx g++ --cxx clang++
+      - name: Test the instrument filter and response display
+        working-directory: source
+        run: |
+          c++ -std=c++17 -DOPXY_SDK_V2 -Iseptet -I../open-xy/sdk/include -O2 tests/host.cpp -o "$RUNNER_TEMP/septet-host"
+          "$RUNNER_TEMP/septet-host"
