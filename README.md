@@ -1,10 +1,10 @@
 # Septet
 
-> **SDK 2 development branch** · [Open-XY 072fcc5a](https://github.com/etcetc000/open-xy/commit/072fcc5a66427ec661f6945ed849b21c16851b2c) · [Original source](https://github.com/erhenius/OP-XY-SEPTET/tree/2f7fff7f2b9e3b97d5913ee0f9617635263f46d0)
+> **SDK 2 on main** · [Open-XY SDK 2 · 387f6132](https://github.com/etcetc000/open-xy/commit/387f61321ff725949a370529003f1bffd57339d8) · [SDK 1.46 source](https://github.com/erhenius/OP-XY-SEPTET/tree/2f7fff7f2b9e3b97d5913ee0f9617635263f46d0)
 >
 > The instrument filter needs the M3 filter adapter shared with Trine. The generic effect entry passes audio through. The separate filter test covers the actual seven-band DSP and response display. Check M3 selection, stereo response and saved settings on the device.
 >
-> Hardware validation is pending. Use the original source for an installation. The existing release files and build instructions target earlier SDKs.
+> The preview and a separate filter test passed, including 126 swept response comparisons. The saved-control comparison passed. Hardware validation is pending. Use the linked SDK 1.46 revision for older packages and instructions.
 
 ### Check the SDK 2 source
 
@@ -24,13 +24,13 @@ Septet is a seven-band stereo graphic EQ for an OP-XY instrument track. It runs 
 
 *Rendered from Septet’s M3 artwork and response code.*
 
-## SDK 1.46 source
+## Legacy SDK 1.46 source
 
-**[Download the SDK 1.46 source ZIP](https://github.com/erhenius/OP-XY-SEPTET/raw/refs/heads/main/release/Septet-0.1.2-SDK1.46.zip)** · [Open-XY v0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) · OP-XY OS 1.2.1
+**[Download the SDK 1.46 source ZIP](https://github.com/erhenius/OP-XY-SEPTET/raw/2f7fff7f2b9e3b97d5913ee0f9617635263f46d0/release/Septet-0.1.2-SDK1.46.zip)** · [Open-XY v0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) · OP-XY OS 1.2.1
 
 The host checks passed. The Linux Blackfin development build matched a fresh rebuild. Hardware testing is pending. This package contains source code. Supply your own stock OS for the build.
 
-This branch pins [Open-XY 0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) at `2c4c7f42`. Trine and Septet use the same [instrument filter patch](integration/sdk-1.46/instrument-filters.patch). Apply it once for a combined checkout. Trine uses filter 11 and Septet uses filter 7 in the default layout. Each reserves 768 bytes in the project companion. The host checks cover the menu, display allocation, generated adapters and DSP. Project copy and reopen, step locks, drum routing and on-device timing still need verification on this revision. The earlier archives and collection results refer to their original SDKs.
+The legacy package pins [Open-XY 0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) at `2c4c7f42`. Trine and Septet use the same [instrument filter patch](integration/sdk-1.46/instrument-filters.patch). Apply it once for a combined checkout. Trine uses filter 11 and Septet uses filter 7 in the default layout. Each reserves 768 bytes in the project companion. The host checks cover the menu, display allocation, generated adapters and DSP. Project copy and reopen, step locks, drum routing and on-device timing still need verification on this revision. The earlier archives and collection results refer to their original SDKs.
 
 **Earlier SDK 1.42 collection.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes Septet as `septet`. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 

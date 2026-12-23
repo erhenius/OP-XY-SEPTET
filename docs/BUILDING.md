@@ -1,5 +1,7 @@
 # Build Septet from source
 
+> For current development, use the [SDK 2 checks on main](../README.md). The packaging and device instructions below refer to earlier releases. For the 1.46 build, start from the [matching source](https://github.com/erhenius/OP-XY-SEPTET/tree/2f7fff7f2b9e3b97d5913ee0f9617635263f46d0).
+
 The root `machine-bundle.json` is TE Builder’s build recipe. It points to `septet/`, pins the Open-XY commit and lists the required SDK patches in order with SHA-256 digests. This branch targets SDK 1.46. Verify the source candidate separately from the prior release.
 
 ## Standalone Open-XY build
